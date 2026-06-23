@@ -1,0 +1,309 @@
+/* 
+   Integrative Privacy - Custom Meet the Team Stylesheet
+   Ensures compatibility with Webflow layout system and styles.
+*/
+
+.team-grid-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.team-section-heading {
+  order: 1;
+  margin: 0 0 2rem;
+  color: #ffffff;
+  font-family: 'Work Sans', sans-serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.team-grid {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Individual Team Card */
+.team-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  width: 165px;
+  padding: 24px 12px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+              background-color 0.4s ease, 
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.team-card.active {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: #9ab091; /* forest accent green */
+  box-shadow: 0 0 18px rgba(154, 176, 145, 0.25);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Card Image Wrapper */
+.team-card-img-wrap {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background-color: #243128;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.team-card:hover .team-card-img-wrap,
+.team-card.active .team-card-img-wrap {
+  border-color: #9ab091;
+  box-shadow: 0 0 10px rgba(154, 176, 145, 0.3);
+}
+
+.team-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s ease;
+}
+
+.team-card:hover .team-card-img,
+.team-card.active .team-card-img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* Card Text */
+.team-card-name {
+  font-family: 'Work Sans', sans-serif;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.team-card-title {
+  font-family: 'Roboto', sans-serif;
+  color: #b3c0b3;
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.4;
+  text-transform: capitalize;
+}
+
+/* Details Panel with CSS Grid Height Transition */
+.team-details-panel {
+  order: 2;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease, margin-bottom 0.5s ease;
+  opacity: 0;
+  overflow: hidden;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.team-details-panel.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 2.5rem;
+}
+
+.team-details-content {
+  min-height: 0;
+}
+
+/* Team Details Layout Container */
+.team-member-details {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  background-color: #2d3d32;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 25px;
+  padding: 3.5rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 3.5rem;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.team-member-details.show {
+  display: flex;
+}
+
+.team-member-details.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Close Button */
+.team-details-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.team-details-close:hover {
+  color: #ffffff;
+  transform: scale(1.15);
+}
+
+/* Adjustments for the pre-styled image inside detail panel */
+.team-member-details .image-9 {
+  max-width: 250px;
+  max-height: 250px;
+  padding-top: 0;
+  border-radius: 50%;
+  filter: none; /* Keep color in detailed view */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+/* Adjustments for bio containers */
+.team-member-details .container-29 {
+  margin-left: 0;
+  flex-grow: 1;
+}
+
+.team-member-details .heading-19 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.team-member-details .paragraph-9 {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.team-member-details .container-30 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-start;
+}
+
+.team-member-details .taggers {
+  margin-right: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .team-member-details {
+    padding: 3rem;
+    gap: 2.5rem;
+  }
+  .team-member-details .image-9 {
+    max-width: 200px;
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 767px) {
+  .team-grid-container {
+    padding: 2rem 1rem;
+  }
+  .team-section-heading {
+    margin-bottom: 1.5rem;
+  }
+  .team-grid {
+    gap: 16px;
+  }
+  .team-card {
+    width: 45%;
+    min-width: 140px;
+    padding: 20px 12px;
+  }
+  .team-card-img-wrap {
+    width: 80px;
+    height: 80px;
+  }
+  .team-member-details {
+    flex-direction: column;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .team-member-details .image-9 {
+    max-width: 160px;
+    max-height: 160px;
+    margin: 0 auto;
+  }
+  .team-member-details .container-29 {
+    align-items: center;
+  }
+  .team-member-details .container-30 {
+    align-self: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 479px) {
+  .team-card {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* LinkedIn Icon Button Tagger */
+.taggers-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #e0e4e7;
+  color: #2d3d23;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  padding: 5px;
+  text-decoration: none;
+}
+
+.taggers-linkedin svg {
+  width: 100%;
+  height: 100%;
+}
+
+.taggers-linkedin:hover {
+  background-color: #0077b5; /* LinkedIn brand blue */
+  color: #ffffff;
+  transform: scale(1.15);
+}
